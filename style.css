@@ -1,0 +1,859 @@
+:root {
+    --bg: #0B0B0F;
+    --surface: #141418;
+    --surface-hover: #1A1A20;
+    --primary: #7C6AFF;
+    --primary-glow: rgba(124, 106, 255, 0.12);
+    --accent: #00D4AA;
+    --grad-start: #7C6AFF;
+    --grad-end: #00D4AA;
+    --text: #ECEAF5;
+    --text-muted: #5E5B72;
+    --border: #1F1F28;
+    --overlay: rgba(0, 0, 0, 0.6);
+    --ghost-bg: rgba(255, 255, 255, 0.04);
+    --ghost-bg-hover: rgba(255, 255, 255, 0.08);
+    --glow-top: rgba(124, 106, 255, 0.08);
+    --glow-bottom: rgba(0, 212, 170, 0.05);
+    --shadow: rgba(0, 0, 0, 0.4);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+*::selection {
+    background: var(--primary);
+    color: white;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Poppins', sans-serif;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ── Background layer ── */
+
+.bg-layer {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    background: var(--bg);
+    transition: background 0.5s ease;
+}
+
+.bg-layer::before {
+    content: '';
+    position: absolute;
+    top: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 50%;
+    background: radial-gradient(ellipse, var(--glow-top), transparent 70%);
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.bg-layer::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50%;
+    height: 40%;
+    background: radial-gradient(ellipse, var(--glow-bottom), transparent 70%);
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.modal-toggle {
+    display: none;
+}
+
+/* ══════════════════════════════════════
+   THEME SWITCH
+   ══════════════════════════════════════ */
+
+.theme-switch {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: pointer;
+    user-select: none;
+}
+
+.theme-switch__icon {
+    display: flex;
+    transition: opacity 0.3s ease, color 0.3s ease;
+}
+
+.theme-switch__sun {
+    color: var(--text-muted);
+    opacity: 0.4;
+}
+
+.theme-switch__moon {
+    color: var(--accent);
+    opacity: 1;
+}
+
+.theme-switch__track {
+    position: relative;
+    width: 2.4rem;
+    height: 1.3rem;
+    background: var(--border);
+    border-radius: 1rem;
+    transition: background 0.3s ease;
+}
+
+.theme-switch__thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: calc(1.3rem - 6px);
+    height: calc(1.3rem - 6px);
+    background: var(--primary);
+    border-radius: 50%;
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s ease;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Toggle moves thumb right when checked (light mode) */
+#theme-toggle:checked ~ .container .theme-switch__thumb {
+    transform: translateX(calc(2.4rem - 1.3rem));
+}
+
+#theme-toggle:checked ~ .container .theme-switch__sun {
+    color: #E8A317;
+    opacity: 1;
+}
+
+#theme-toggle:checked ~ .container .theme-switch__moon {
+    color: var(--text-muted);
+    opacity: 0.4;
+}
+
+/* ══════════════════════════════════════
+   LIGHT THEME OVERRIDES
+   ══════════════════════════════════════ */
+
+#theme-toggle:checked ~ .bg-layer {
+    --bg: #F4F6FB;
+    --glow-top: rgba(235, 87, 130, 0.12);
+    --glow-bottom: rgba(79, 109, 245, 0.08);
+    background: var(--bg);
+}
+
+#theme-toggle:checked ~ .reel-switch,
+#theme-toggle:checked ~ .container,
+#theme-toggle:checked ~ .modal {
+    --bg: #F4F6FB;
+    --surface: #FFFFFF;
+    --surface-hover: #F5F3FF;
+    --primary: #6B5CE7;
+    --primary-glow: rgba(107, 92, 231, 0.12);
+    --accent: #00B894;
+    --grad-start: #E8457C;
+    --grad-end: #4F6DF5;
+    --text: #1A1A2E;
+    --text-muted: #7E7E9A;
+    --border: #E8E6F0;
+    --overlay: rgba(30, 30, 50, 0.35);
+    --ghost-bg: rgba(107, 92, 231, 0.06);
+    --ghost-bg-hover: rgba(107, 92, 231, 0.12);
+    --shadow: rgba(107, 92, 231, 0.08);
+}
+
+/* ── Layout ── */
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+    width: 26rem;
+    max-width: 92vw;
+}
+
+.title-group {
+    text-align: center;
+}
+
+.title-label {
+    font-size: 0.68rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 0.2rem;
+}
+
+h1 {
+    color: var(--text);
+    margin: 0;
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    transition: color 0.4s ease;
+}
+
+.title-sub {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    margin-top: 0.25rem;
+    font-weight: 400;
+    letter-spacing: 0.01em;
+}
+
+.emph {
+    background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+/* ── Trigger grid ── */
+
+.modals-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    width: 100%;
+}
+
+.modal-trigger {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    padding: 0.8rem 1rem;
+    box-shadow: 0 2px 8px var(--shadow);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        color 0.4s ease, background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.modal-trigger:hover {
+    background: var(--surface-hover);
+    border-color: var(--primary-glow);
+    box-shadow: 0 4px 24px var(--shadow), 0 0 0 1px var(--primary-glow);
+}
+
+.modal-trigger:hover .trigger__num {
+    background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+    color: white;
+}
+
+.trigger__num {
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--primary);
+    background: var(--primary-glow);
+    width: 1.7rem;
+    height: 1.7rem;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1),
+        color 0.4s ease, background 0.4s ease;
+}
+
+/* ── Branding ── */
+
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+}
+
+.profile {
+    border-radius: 50%;
+    width: 2.2rem;
+    height: 2.2rem;
+    object-fit: cover;
+    border: 2px solid var(--border);
+    transition: border-color 0.4s ease;
+}
+
+.profile-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    transition: color 0.4s ease;
+}
+
+.code-comments {
+    white-space: nowrap;
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 0.82rem;
+    text-align: center;
+    transition: color 0.4s ease;
+}
+
+.code-comments .emph {
+    font-weight: 600;
+}
+
+.bottom-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    padding-top: 0.25rem;
+    border-top: 1px solid var(--border);
+    transition: border-color 0.4s ease;
+}
+
+.modern-frontend-developer {
+    max-width: 14rem;
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    transition: color 0.4s ease;
+}
+
+.modern-frontend-developer .emph {
+    font-weight: 500;
+}
+
+.learning-link {
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+    font-weight: 600;
+    font-size: 0.68rem;
+    background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    transition: all 0.4s ease;
+}
+
+
+/* ══════════════════════════════════════
+   REEL SWITCH (9:16)
+   ══════════════════════════════════════ */
+
+.reel-switch {
+    position: fixed;
+    top: 1rem;
+    right: 1rem;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    cursor: pointer;
+    user-select: none;
+    color: var(--text-muted);
+    padding: 0.3rem 0.55rem;
+    border-radius: 0.45rem;
+    border: 1px solid var(--border);
+    font-size: 0.62rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    transition: all 0.3s ease;
+}
+
+.reel-switch:hover {
+    color: var(--text);
+    border-color: var(--primary-glow);
+    background: var(--ghost-bg);
+}
+
+.reel-switch__label {
+    line-height: 1;
+}
+
+#reel-toggle:checked ~ .reel-switch {
+    opacity: 0.15;
+    color: var(--text-muted);
+    background: var(--surface);
+    border-color: var(--border);
+    font-size: 0;
+    padding: 0.25rem;
+}
+
+#reel-toggle:checked ~ .reel-switch .reel-switch__label {
+    display: none;
+}
+
+#reel-toggle:checked ~ .reel-switch:hover {
+    opacity: 1;
+}
+
+/* ── Reel mode: narrower, keep 2-col grid ── */
+
+#reel-toggle:checked ~ .container {
+    width: 18rem;
+    gap: 2rem;
+    padding: 0 1rem;
+}
+
+#reel-toggle:checked ~ .container h1 {
+    font-size: 1.7rem;
+}
+
+#reel-toggle:checked ~ .container .modals-grid {
+    gap: 0.5rem;
+}
+
+#reel-toggle:checked ~ .container .modal-trigger {
+    padding: 0.65rem 0.7rem;
+    font-size: 0.75rem;
+    gap: 0.5rem;
+}
+
+#reel-toggle:checked ~ .container .trigger__num {
+    width: 1.4rem;
+    height: 1.4rem;
+    font-size: 0.6rem;
+}
+
+#reel-toggle:checked ~ .container .title-label {
+    font-size: 0.6rem;
+}
+
+#reel-toggle:checked ~ .container .title-sub {
+    font-size: 0.7rem;
+}
+
+#reel-toggle:checked ~ .container .profile-wrapper {
+    font-size: 0.75rem;
+}
+
+#reel-toggle:checked ~ .container .profile {
+    width: 1.8rem;
+    height: 1.8rem;
+}
+
+#reel-toggle:checked ~ .container .code-comments {
+    font-size: 0.72rem;
+}
+
+#reel-toggle:checked ~ .container .bottom-bar {
+    font-size: 0.55rem;
+    gap: 0.3rem;
+}
+
+#reel-toggle:checked ~ .container .modern-frontend-developer {
+    max-width: none;
+    font-size: 0.55rem;
+}
+
+#reel-toggle:checked ~ .container .learning-link {
+    font-size: 0.52rem;
+}
+
+#reel-toggle:checked ~ .container .learning-link svg {
+    width: 16px;
+    height: 16px;
+}
+
+#reel-toggle:checked ~ .modal .modal__box {
+    max-width: 260px;
+    padding: 1.25rem;
+}
+
+#reel-toggle:checked ~ .modal .modal__title {
+    font-size: 0.95rem;
+}
+
+#reel-toggle:checked ~ .modal .modal__text {
+    font-size: 0.7rem;
+}
+
+/* ══════════════════════════════════════
+   MODAL BASE
+   ══════════════════════════════════════ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+    perspective: 1200px;
+}
+
+.modal__overlay {
+    position: absolute;
+    inset: 0;
+    background: var(--overlay);
+    cursor: pointer;
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.modal__box {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 1rem;
+    padding: 1.75rem;
+    width: 88%;
+    max-width: 340px;
+    box-shadow:
+        0 8px 32px var(--shadow),
+        0 0 0 1px var(--primary-glow);
+    transition: background 0.4s ease, border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.modal__close {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    background: none;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    line-height: 1;
+}
+
+.modal__close:hover {
+    color: var(--text);
+    background: var(--primary-glow);
+}
+
+.modal__title {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.35rem;
+    letter-spacing: -0.01em;
+    transition: color 0.4s ease;
+}
+
+.modal__text {
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin-bottom: 1.25rem;
+    transition: color 0.4s ease;
+}
+
+.modal__actions {
+    display: flex;
+    gap: 0.6rem;
+    justify-content: flex-end;
+}
+
+.btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.74rem;
+    font-weight: 500;
+    font-family: 'Poppins', sans-serif;
+    border-radius: 0.5rem;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    border: none;
+}
+
+.btn--ghost {
+    background: var(--ghost-bg);
+    color: var(--text-muted);
+}
+
+.btn--ghost:hover {
+    color: var(--text);
+    background: var(--ghost-bg-hover);
+}
+
+.btn--primary {
+    background: linear-gradient(135deg, var(--grad-start), var(--grad-end));
+    color: white;
+}
+
+.btn--primary:hover {
+    box-shadow: 0 4px 20px var(--primary-glow);
+}
+
+/* ══════════════════════════════════════
+   STAGGERED INNER CONTENT
+   ══════════════════════════════════════ */
+
+.modal_box > *:not(.modal_close) {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 0.4s ease, transform 0.4s ease;
+}
+
+.modal__box > *:nth-child(2) { transition-delay: 0.04s; }
+.modal__box > *:nth-child(3) { transition-delay: 0.08s; }
+.modal__box > *:nth-child(4) { transition-delay: 0.14s; }
+
+#modal-fade:checked ~ .modal--fade .modal_box > *:not(.modal_close),
+#modal-slide:checked ~ .modal--slide .modal_box > *:not(.modal_close),
+#modal-scale:checked ~ .modal--scale .modal_box > *:not(.modal_close),
+#modal-swing:checked ~ .modal--swing .modal_box > *:not(.modal_close),
+#modal-flip:checked ~ .modal--flip .modal_box > *:not(.modal_close),
+#modal-blur:checked ~ .modal--blur .modal_box > *:not(.modal_close),
+#modal-down:checked ~ .modal--down .modal_box > *:not(.modal_close),
+#modal-rotate:checked ~ .modal--rotate .modal_box > *:not(.modal_close) {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ══════════════════════════════════════
+   MODAL ANIMATIONS
+   ══════════════════════════════════════ */
+
+/* ── 1. Fade In — pure slow opacity ── */
+.modal--fade .modal__overlay {
+    transition: opacity 0.6s ease;
+}
+
+.modal--fade .modal__box {
+    opacity: 0;
+    transition: opacity 0.7s ease;
+}
+
+#modal-fade:checked ~ .modal--fade {
+    pointer-events: auto;
+}
+
+#modal-fade:checked ~ .modal--fade .modal__overlay {
+    opacity: 1;
+}
+
+#modal-fade:checked ~ .modal--fade .modal__box {
+    opacity: 1;
+}
+
+/* ── 2. Slide Up — from bottom of screen ── */
+.modal--slide .modal__overlay {
+    transition: opacity 0.3s ease;
+}
+
+.modal--slide .modal__box {
+    opacity: 0;
+    transform: translateY(100vh);
+    transition:
+        opacity 0.3s ease,
+        transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#modal-slide:checked ~ .modal--slide {
+    pointer-events: auto;
+}
+
+#modal-slide:checked ~ .modal--slide .modal__overlay {
+    opacity: 1;
+}
+
+#modal-slide:checked ~ .modal--slide .modal__box {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ── 3. Scale — spring pop with overshoot ── */
+.modal--scale .modal__overlay {
+    transition: opacity 0.25s ease;
+}
+
+.modal--scale .modal__box {
+    opacity: 0;
+    transform: scale(0.4);
+    transition:
+        opacity 0.2s ease,
+        transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+#modal-scale:checked ~ .modal--scale {
+    pointer-events: auto;
+}
+
+#modal-scale:checked ~ .modal--scale .modal__overlay {
+    opacity: 1;
+}
+
+#modal-scale:checked ~ .modal--scale .modal__box {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ── 4. Swing — pendulum from top ── */
+.modal--swing .modal__overlay {
+    transition: opacity 0.3s ease;
+}
+
+.modal--swing .modal__box {
+    opacity: 0;
+    transform: perspective(800px) rotateX(-60deg) translateY(-40px);
+    transform-origin: top center;
+    transition:
+        opacity 0.3s ease,
+        transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#modal-swing:checked ~ .modal--swing {
+    pointer-events: auto;
+}
+
+#modal-swing:checked ~ .modal--swing .modal__overlay {
+    opacity: 1;
+}
+
+#modal-swing:checked ~ .modal--swing .modal__box {
+    opacity: 1;
+    transform: perspective(800px) rotateX(0deg) translateY(0);
+}
+
+/* ── 5. Flip — 3D Y-axis card flip ── */
+.modal--flip .modal__overlay {
+    transition: opacity 0.35s ease;
+}
+
+.modal--flip .modal__box {
+    opacity: 0;
+    transform: perspective(1000px) rotateY(-90deg);
+    transform-origin: center center;
+    transition:
+        opacity 0.25s ease,
+        transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#modal-flip:checked ~ .modal--flip {
+    pointer-events: auto;
+}
+
+#modal-flip:checked ~ .modal--flip .modal__overlay {
+    opacity: 1;
+}
+
+#modal-flip:checked ~ .modal--flip .modal__box {
+    opacity: 1;
+    transform: perspective(1000px) rotateY(0deg);
+}
+
+/* ── 6. Blur Backdrop — frosted glass zoom-out ── */
+.modal--blur .modal__overlay {
+    background: var(--overlay);
+    -webkit-backdrop-filter: blur(0);
+    backdrop-filter: blur(0);
+    transition:
+        opacity 0.45s ease,
+        backdrop-filter 0.6s ease,
+        -webkit-backdrop-filter 0.6s ease;
+}
+
+.modal--blur .modal__box {
+    opacity: 0;
+    transform: scale(1.12);
+    filter: blur(6px);
+    transition:
+        opacity 0.4s ease,
+        transform 0.5s cubic-bezier(0.22, 0.61, 0.36, 1),
+        filter 0.45s ease;
+}
+
+#modal-blur:checked ~ .modal--blur {
+    pointer-events: auto;
+}
+
+#modal-blur:checked ~ .modal--blur .modal__overlay {
+    opacity: 1;
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+}
+
+#modal-blur:checked ~ .modal--blur .modal__box {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+}
+
+/* ── 7. Unfold — opens like a folded card ── */
+.modal--down .modal__overlay {
+    transition: opacity 0.3s ease;
+}
+
+.modal--down .modal__box {
+    opacity: 0;
+    transform: scaleY(0.01) scaleX(0.5);
+    transform-origin: center center;
+    transition:
+        opacity 0.15s ease,
+        transform 0.55s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#modal-down:checked ~ .modal--down {
+    pointer-events: auto;
+}
+
+#modal-down:checked ~ .modal--down .modal__overlay {
+    opacity: 1;
+}
+
+#modal-down:checked ~ .modal--down .modal__box {
+    opacity: 1;
+    transform: scaleY(1) scaleX(1);
+}
+
+/* ── 8. Rotate — spin in with scale ── */
+.modal--rotate .modal__overlay {
+    transition: opacity 0.3s ease;
+}
+
+.modal--rotate .modal__box {
+    opacity: 0;
+    transform: scale(0.5) rotate(-180deg);
+    transition:
+        opacity 0.3s ease,
+        transform 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+#modal-rotate:checked ~ .modal--rotate {
+    pointer-events: auto;
+}
+
+#modal-rotate:checked ~ .modal--rotate .modal__overlay {
+    opacity: 1;
+}
+
+#modal-rotate:checked ~ .modal--rotate .modal__box {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+}

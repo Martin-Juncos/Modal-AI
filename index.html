@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Modals</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Hidden checkboxes -->
+    <input type="checkbox" id="reel-toggle" class="modal-toggle">
+    <input type="checkbox" id="theme-toggle" class="modal-toggle">
+    <input type="checkbox" id="modal-fade" class="modal-toggle">
+    <input type="checkbox" id="modal-slide" class="modal-toggle">
+    <input type="checkbox" id="modal-scale" class="modal-toggle">
+    <input type="checkbox" id="modal-swing" class="modal-toggle">
+    <input type="checkbox" id="modal-flip" class="modal-toggle">
+    <input type="checkbox" id="modal-blur" class="modal-toggle">
+    <input type="checkbox" id="modal-down" class="modal-toggle">
+    <input type="checkbox" id="modal-rotate" class="modal-toggle">
+
+    <label for="reel-toggle" class="reel-switch" title="Toggle IG Reel 9:16">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M12 3v18"/></svg>
+        <span class="reel-switch__label">9:16</span>
+    </label>
+
+    <div class="bg-layer"></div>
+
+    <div class="container">
+        <div class="top-bar">
+            <div class="profile-wrapper">
+                <img
+                    class="profile"
+                    src="assets/avatar.png"
+                    alt="profile picture"
+                />
+                <p>Prof. Mercho</p>
+            </div>
+            <label for="theme-toggle" class="theme-switch">
+                <span class="theme-switch_icon theme-switch_moon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z"/></svg></span>
+                <span class="theme-switch__track">
+                    <span class="theme-switch__thumb"></span>
+                </span>
+                <span class="theme-switch_icon theme-switch_sun"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"/><path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"/></svg></span>
+            </label>
+        </div>
+
+        <div class="title-group">
+            <p class="title-label">AI-First Components</p>
+            <h1>Modal <span class="emph">Animations</span></h1>
+            <p class="title-sub">8 ways to reveal a modal</p>
+        </div>
+
+        <div class="modals-grid">
+            <label for="modal-fade" class="modal-trigger">
+                <span class="trigger__num">1</span>
+                Fade In
+            </label>
+            <label for="modal-slide" class="modal-trigger">
+                <span class="trigger__num">2</span>
+                Slide Up
+            </label>
+            <label for="modal-scale" class="modal-trigger">
+                <span class="trigger__num">3</span>
+                Scale
+            </label>
+            <label for="modal-swing" class="modal-trigger">
+                <span class="trigger__num">4</span>
+                Swing
+            </label>
+            <label for="modal-flip" class="modal-trigger">
+                <span class="trigger__num">5</span>
+                Flip
+            </label>
+            <label for="modal-blur" class="modal-trigger">
+                <span class="trigger__num">6</span>
+                Blur
+            </label>
+            <label for="modal-down" class="modal-trigger">
+                <span class="trigger__num">7</span>
+                Unfold
+            </label>
+            <label for="modal-rotate" class="modal-trigger">
+                <span class="trigger__num">8</span>
+                Rotate
+            </label>
+        </div>
+
+        <p class="code-comments">
+            Comment <span class="emph">"code"</span> for the full source 👇
+        </p>
+        <p class="bottom-bar">
+            <span class="modern-frontend-developer">
+                <span class="emph">Don't miss out on AI revolution</span> 🤖
+            </span>
+            <span class="learning-link">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="url(#code-icon-grad)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-code"><defs><linearGradient id="code-icon-grad" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="var(--grad-start)"/><stop offset="100%" stop-color="var(--grad-end)"/></linearGradient></defs><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M7 8l-4 4l4 4" /><path d="M17 8l4 4l-4 4" /><path d="M14 4l-4 16" /></svg> @ModoBeta
+            </span>
+        </p>
+    </div>
+
+    <!-- Modal 1: Fade In -->
+    <div class="modal modal--fade">
+        <label for="modal-fade" class="modal__overlay"></label>
+        <div class="modal__box">
+            <label for="modal-fade" class="modal__close">&times;</label>
+            <h2 class="modal__title">Neural Networks</h2>
+            <p class="modal__text">Layers of interconnected nodes that learn patterns from data, powering everything from image recognition to language understanding.</p>
+            <div class="modal__actions">
+                <label for="modal-fade" class="btn btn--ghost">Cancel</label>
+                <label for="modal-fade" class="btn btn--primary">Got it</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 2: Slide Up -->
+    <div class="modal modal--slide">
+        <label for="modal-slide" class="modal__overlay"></label>
+        <div class="modal__box">
+            <label for="modal-slide" class="modal__close">&times;</label>
+            <h2 class="modal__title">Prompt Engineering</h2>
+            <p class="modal__text">The art of crafting precise instructions for LLMs. Context, constraints and examples shape the quality of every AI response.</p>
+            <div class="modal__actions">
+                <label for="modal-slide" class="btn btn--ghost">Cancel</label>
+                <label for="modal-slide" class="btn btn--primary">Got it</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 3: Scale -->
+    <div class="modal modal--scale">
+        <label for="modal-scale" class="modal__overlay"></label>
+        <div class="modal__box">
+            <label for="modal-scale" class="modal__close">&times;</label>
+            <h2 class="modal__title">RAG Pipelines</h2>
+            <p class="modal__text">Retrieval-Augmented Generation grounds AI in real data. Embed, index, retrieve, then let the model reason over fresh context.</p>
+            <div class="modal__actions">
+                <label for="modal-scale" class="btn btn--ghost">Cancel</label>
+                <label for="modal-scale" class="btn btn--primary">Got it</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 4: Swing -->
+    <div class="modal modal--swing">
+        <label for="modal-swing" class="modal__overlay"></label>
+        <div class="modal__box">
+            <label for="modal-swing" class="modal__close">&times;</label>
+            <h2 class="modal__title">Fine-Tuning</h2>
+            <p class="modal__text">Adapt a foundation model to your domain. A small curated dataset can dramatically shift tone, format and expertise.</p>
+            <div class="modal__actions">
+                <label for="modal-swing" class="btn btn--ghost">Cancel</label>
+                <label for="modal-swing" class="btn btn--primary">Got it</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 5: Flip -->
+    <div class="modal modal--flip">
+        <label for="modal-flip" class="modal__overlay"></label>
+        <div class="modal__box">
+            <label for="modal-flip" class="modal__close">&times;</label>
+            <h2 class="modal__title">AI Agents</h2>
+            <p class="modal__text">Autonomous systems that plan, use tools and iterate toward goals. The next leap beyond single-turn chat interactions.</p>
+            <div class="modal__actions">
+                <label for="modal-flip" class="btn btn--ghost">Cancel</label>
+                <label for="modal-flip" class="btn btn--primary">Got it</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 6: Blur Backdrop -->
+    <div class="modal modal--blur">
+        <label for="modal-blur" class="modal__overlay"></label>
+        <div class="modal__box">
+            <label for="modal-blur" class="modal__close">&times;</label>
+            <h2 class="modal__title">Embeddings</h2>
+            <p class="modal__text">Dense vector representations that capture semantic meaning. Similar concepts land close together in high-dimensional space.</p>
+            <div class="modal__actions">
+                <label for="modal-blur" class="btn btn--ghost">Cancel</label>
+                <label for="modal-blur" class="btn btn--primary">Got it</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 7: Slide Down -->
+    <div class="modal modal--down">
+        <label for="modal-down" class="modal__overlay"></label>
+        <div class="modal__box">
+            <label for="modal-down" class="modal__close">&times;</label>
+            <h2 class="modal__title">Transformers</h2>
+            <p class="modal__text">The attention mechanism that revolutionized AI. Self-attention lets models weigh every token against every other in parallel.</p>
+            <div class="modal__actions">
+                <label for="modal-down" class="btn btn--ghost">Cancel</label>
+                <label for="modal-down" class="btn btn--primary">Got it</label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal 8: Rotate -->
+    <div class="modal modal--rotate">
+        <label for="modal-rotate" class="modal__overlay"></label>
+        <div class="modal__box">
+            <label for="modal-rotate" class="modal__close">&times;</label>
+            <h2 class="modal__title">Multimodal AI</h2>
+            <p class="modal__text">Models that see, hear and read. Fusing vision, audio and text unlocks richer understanding beyond any single modality.</p>
+            <div class="modal__actions">
+                <label for="modal-rotate" class="btn btn--ghost">Cancel</label>
+                <label for="modal-rotate" class="btn btn--primary">Got it</label>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>
